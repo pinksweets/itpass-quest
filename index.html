@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITパスポートクエスト 〜絶対合格への道〜</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app"><!-- ここにJSで画面を描画する --></div>
+<div id="toast"></div>
+
+<!-- 問題データ（年度別、自己登録形式）。未配置(404)でも動作に影響しない -->
+<script src="data/r03.js"></script>
+<script src="data/r04.js"></script>
+<script src="data/r05.js"></script>
+<script src="data/r06.js"></script>
+<script src="data/r07.js"></script>
+
+<!-- エンジン本体（ESモジュール不使用、読み込み順に依存関係あり） -->
+<script src="js/storage.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/views.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

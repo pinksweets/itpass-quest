@@ -1,0 +1,51 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate question data
+        run: |
+          for f in data/r0*.js; do
+            node --check "$f"
+          done
+          node -e "
+            global.window = {};
+            ['r03','r04','r05','r06','r07'].forEach(id => require('./data/' + id + '.js'));
+            const years = window.IPQ.years;
+            const total = years.reduce((s, y) => s + y.questions.length, 0);
+            if (total !== 500) throw new Error('question count mismatch: ' + total);
+            console.log('OK:', years.map(y => y.id + '=' + y.questions.length).join(', '));
+          "
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
