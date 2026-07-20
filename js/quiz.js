@@ -7,7 +7,7 @@ window.App = window.App || {};
 
 App.Quiz = (function () {
   "use strict";
-  var UI = App.UI, Game = App.Game;
+  var UI = App.UI, Game = App.Game, Sound = App.Sound;
   var LABELS = ["A", "B", "C", "D"];
 
   /** @type {Object|null} 現在進行中のクイズセッション */
@@ -140,6 +140,7 @@ App.Quiz = (function () {
     if (s.answered) return;
     var q = getList()[s.index];
     var isCorrect = pos === q._correctPos;
+    Sound.playAnswer(isCorrect);
     s.answered = true;
     s.chosenPos = pos;
     s.answers.push({ id: q.id, cat: q.cat, isCorrect: isCorrect });
